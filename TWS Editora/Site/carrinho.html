@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrinho - Editora</title>
+    <link rel="stylesheet" href="editora2.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="editora2.html" class="logo"><img height="75px" width="80px" src="img/twslogo.jpeg" alt="logo"></a>
+            <ul class="nav-links">
+                <li><a href="editora2.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="carrinho.html" class="cart">🛒 Carrinho</a>
+                <a href="login.html" class="login">Login</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="carrinho-section" style="display:flex;flex-direction:column;align-items:center;">
+            <h1 style="text-align:center;">Seu Carrinho</h1>
+            <div id="carrinho-itens" style="display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;"></div>
+            <div id="botoes-carrinho" style="display:flex;gap:1.5rem;justify-content:center;margin-top:2rem;"></div>
+        </section>
+    </main>
+    <script>
+        const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+        const container = document.getElementById('carrinho-itens');
+        const botoes = document.getElementById('botoes-carrinho');
+        function renderCarrinho() {
+            if (carrinho.length === 0) {
+                container.innerHTML = "<p style='text-align:center;'>Seu carrinho está vazio.</p>";
+                botoes.innerHTML = `<a href='produtos.html' class='add-carrinho'>Continuar comprando</a>`;
+            } else {
+                container.innerHTML = carrinho.map((produto, idx) => `
+                    <div class=\"produto\" style=\"margin-bottom:2rem;align-items:center;\">
+                        <img src="img/${produto.img}" alt="${produto.nome}" style="width:100px;height:130px;object-fit:cover;">
+                        <h3>${produto.nome}</h3>
+                        <label>Quantidade:</label>
+                        <input type=\"number\" min=\"1\" value=\"${produto.quantidade || 1}\" style=\"width:50px;\" onchange=\"atualizarQuantidade(${idx}, this.value)\">
+                        <button class='add-carrinho' style='margin-top:0.5rem;background:#c00;' onclick='removerDoCarrinho(${idx})'>Remover do Carrinho</button>
+                    </div>
+                `).join('');
+                botoes.innerHTML = `<a href='produtos.html' class='add-carrinho'>Continuar comprando</a><button class='add-carrinho' id='btn-fazer-pedido'>Fazer Pedido</button>`;
+                document.getElementById('btn-fazer-pedido').onclick = function() {
+                    window.location.href = 'pedido.html';
+                };
+            }
+        }
+        renderCarrinho();
+        function atualizarQuantidade(idx, novaQtd) {
+            carrinho[idx].quantidade = parseInt(novaQtd);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+        }
+        function removerDoCarrinho(idx) {
+            carrinho.splice(idx, 1);
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            renderCarrinho();
+        }
+    </script>
+</body>
+</html>

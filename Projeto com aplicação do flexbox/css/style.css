@@ -1,0 +1,22 @@
+@charset "UTF-8";
+
+*{
+    margin: 0;
+    padding: 0;
+}
+/*container do flexbox*/
+.container{
+    display: flex;
+    flex-flow: row wrap; /* joga o conteudo para baixo*/
+}
+/*item do fexbox*/
+.item img{
+    width: 100%;
+}
+
+.item {
+    max-width: 300px; /* controle maximo da largura da tela*/
+    box-shadow: 5px 5px lightblue;
+    background-color: grey;
+    margin: 8px;
+}

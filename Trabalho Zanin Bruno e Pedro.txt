@@ -1,0 +1,34 @@
+cd /home
+mkdir pastaA
+cd PastaA
+touch arquivo1
+mkdir pastaB
+cd pastaB
+touch arquivo2
+mv arquivo2 pastaA
+
+cd /var
+mkdir var1
+cd var1
+touch arquivovar1
+mkdir var2
+cd var2
+touch arquivovar2
+mv arquivovar2 var1
+
+cd /etc
+mkdir etc1
+cd etc1
+touch arquivoetc1
+mkdir etc2
+cd etc2
+touch arquivoetc2
+mv arquivoetc2 etc1
+mv etc2 /etc
+
+cp -R /home/pastaA /root
+Rm -R /home/pastaA
+cp -R /var/var1 /root
+rm -R /var/var1
+cp -R /etc/etc1 /root
+rm -R /etc/etc1

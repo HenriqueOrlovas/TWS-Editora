@@ -1,0 +1,169 @@
+:root{
+    --headercolor:#080231f2;
+    --headercolor2:#060186;
+--headerhover: #2fd5fe;
+--lihover: #2607a3;
+}
+
+
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: var(--headercolor);
+    color: #fff;
+    padding: 0;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+.logo {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    transition: color 0.2s;
+}
+
+.nav-links li a:hover {
+    color: var(--lihover);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cart, .login {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    background: var(--headercolor2);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+.cart:hover, .login:hover {
+    background: #222;
+    color: #fff;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.home-section {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.produtos-section h2 {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.produtos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.produto {
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    width: 200px;
+    padding: 1rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.produto img {
+    width: 120px;
+    height: 160px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.produto h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.add-carrinho {
+    background: #222;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-carrinho:hover {
+    background: #d3ad7f;
+    color: #222;
+}
+
+.sobre-section, .contato-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.sobre-section h1, .contato-section h1 {
+    margin-bottom: 1.5rem;
+    color: #222;
+}
+
+.sobre-section p {
+    margin-bottom: 1.2rem;
+    color: #333;
+    line-height: 1.7;
+}
+
+.contato-section p {
+    margin-bottom: 1rem;
+    color: #333;
+}
+.produtos-grid .produto .add-carrinho {
+    margin-top: auto;
+    color: #fff;
+}

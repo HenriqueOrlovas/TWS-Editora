@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Editora</title>
+    <link rel="stylesheet" href="editora2.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+             <a href="editora2.html" class="logo"><img height="75px" width="80px" src="img/twslogo.jpeg" alt="logo"></a>
+            <ul class="nav-links">
+                <li><a href="editora2.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="carrinho.html" class="cart">Carrinho</a>
+                <a href="login.html" class="login">Login</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="login-section" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;">
+            <h1 style="text-align:center;">Login</h1>
+            <form class="login.php" action="login-feito.html" method="get" style="display:flex;flex-direction:column;align-items:center;gap:1rem;min-width:300px;max-width:350px;background:#fff;padding:2rem;border-radius:8px;box-shadow:0 2px 8px #0001;">
+                <label for="nome" style="align-self:flex-start;">Nome completo:</label>
+                <input type="text" id="nome" name="nome" required style="width:100%;">
+
+                <label for="endereco" style="align-self:flex-start;">Endereço:</label>
+                <input type="text" id="endereco" name="endereco" required style="width:100%;">
+
+                <label for="email" style="align-self:flex-start;">E-mail:</label>
+                <input type="email" id="email" name="email" required style="width:100%;">
+
+                <label for="telefone" style="align-self:flex-start;">Telefone:</label>
+                <input type="tel" id="telefone" name="telefone" required style="width:100%;">
+
+                <label for="sexo" style="align-self:flex-start;">Sexo:</label>
+                <select id="sexo" name="sexo" required style="width:100%;">
+                    <option value="masculino">Masculino</option>
+                    <option value="feminino">Feminino</option>
+                    <option value="Outro">Outro</option>
+                </select>
+
+                <button type="submit" style="margin-top:1rem;width:100%;">Entrar</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

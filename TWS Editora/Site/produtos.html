@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Produtos - Editora</title>
+    <link rel="stylesheet" href="editora2.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+             <a href="editora2.html" class="logo"><img height="75px" width="80px" src="img/twslogo.jpeg" alt="logo"></a>
+            <ul class="nav-links">
+                <li><a href="editora2.html">Home</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="carrinho.html" class="cart"> Carrinho</a>
+                <a href="login.html" class="login">Login</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="produtos-section" id="produtos">
+            <h2>Todos os Produtos</h2>
+            <div class="produtos-grid">
+                <div class="produto">
+                    <img src="img/domcasmurro.jpg" alt="Livro 1">
+                    <h3>Dom Casmurro</h3>
+                    <input type="number" min="1" value="1" id="qtd-domcasmurro" style="width:50px;margin-bottom:0.5rem;">
+                    <p style="font-size:0.95rem;color:#444;margin-bottom:0.5rem;">
+                        Autor: Machado de Assis.<br>
+                        Um dos maiores clássicos da literatura brasileira.<br>
+                        Retrata a vida de Bentinho e suas dúvidas sobre Capitu.<br>
+                        Obra marcada por ambiguidade e profundidade psicológica.
+                    </p>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho('Dom Casmurro', 'domcasmurro.jpg', document.getElementById('qtd-domcasmurro').value)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="img/oalquimista.jpg" alt="Livro 2">
+                    <h3>O alquimista</h3>
+                    <input type="number" min="1" value="1" id="qtd-oalquimista" style="width:50px;margin-bottom:0.5rem;">
+                    <p style="font-size:0.95rem;color:#444;margin-bottom:0.5rem;">
+                        Autor: Paulo Coelho.<br>
+                        Romance sobre a busca de sonhos e autoconhecimento.<br>
+                        A jornada de Santiago em busca de um tesouro.<br>
+                        Inspirador e traduzido para dezenas de idiomas.
+                    </p>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho('O alquimista', 'oalquimista.jpg', document.getElementById('qtd-oalquimista').value)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="img/georgeewell.jpg" alt="Livro 3">
+                    <h3>1984</h3>
+                    <input type="number" min="1" value="1" id="qtd-1984" style="width:50px;margin-bottom:0.5rem;">
+                    <p style="font-size:0.95rem;color:#444;margin-bottom:0.5rem;">
+                        Autor: George Orwell.<br>
+                        Distopia sobre vigilância e controle estatal.<br>
+                        Winston Smith desafia o regime totalitário.<br>
+                        Obra fundamental para entender política e sociedade.
+                    </p>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho('1984', 'georgeewell.jpg', document.getElementById('qtd-1984').value)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="img/orgulhoepreconceito.webp" alt="Livro 4">
+                    <h3>Orgulho e preconceito</h3>
+                    <input type="number" min="1" value="1" id="qtd-orgulhoepreconceito" style="width:50px;margin-bottom:0.5rem;">
+                    <p style="font-size:0.95rem;color:#444;margin-bottom:0.5rem;">
+                        Autora: Jane Austen.<br>
+                        Romance clássico sobre amor e convenções sociais.<br>
+                        Elizabeth Bennet e Mr. Darcy em uma trama envolvente.<br>
+                        Crítica sutil à sociedade inglesa do século XIX.
+                    </p>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho('Orgulho e preconceito', 'orgulhoepreconceito.webp', document.getElementById('qtd-orgulhoepreconceito').value)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="img/harrypotter.jpg" alt="Livro 5">
+                    <h3>Harry Potter e a pedra filosofal</h3>
+                    <input type="number" min="1" value="1" id="qtd-harrypotter" style="width:50px;margin-bottom:0.5rem;">
+                    <p style="font-size:0.95rem;color:#444;margin-bottom:0.5rem;">
+                        Autora: J.K. Rowling.<br>
+                        Primeiro livro da saga Harry Potter.<br>
+                        Harry descobre o mundo mágico e Hogwarts.<br>
+                        Fantasia, aventura e amizade para todas as idades.
+                    </p>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho('Harry Potter e a pedra filosofal', 'harrypotter.jpg', document.getElementById('qtd-harrypotter').value)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="img/pijamalistrado.jpg" alt="Livro 6">
+                    <h3>O menino do pijama listrado</h3>
+                    <input type="number" min="1" value="1" id="qtd-pijamalistrado" style="width:50px;margin-bottom:0.5rem;">
+                    <p style="font-size:0.95rem;color:#444;margin-bottom:0.5rem;">
+                        Autor: John Boyne.<br>
+                        História emocionante sobre amizade na Segunda Guerra.<br>
+                        Bruno e Shmuel separados por um campo de concentração.<br>
+                        Sensível e tocante, recomendado para jovens e adultos.
+                    </p>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho('O menino do pijama listrado', 'pijamalistrado.jpg', document.getElementById('qtd-pijamalistrado').value)">Adicionar ao Carrinho</button>
+                </div>
+                <div class="produto">
+                    <img src="img/extraordinario.jpg" alt="Livro 5">
+                    <h3>Extraordinário</h3>
+                    <input type="number" min="1" value="1" id="qtd-extraordinario" style="width:50px;margin-bottom:0.5rem;">
+                    <p style="font-size:0.95rem;color:#444;margin-bottom:0.5rem;">
+                        Autora: R.J. Palacio.<br>
+                        Auggie é um garoto com uma síndrome genética rara.<br>
+                        Uma história sobre empatia, superação e gentileza.<br>
+                        Inspirador para todas as idades e famílias.
+                    </p>
+                    <button class="add-carrinho" onclick="adicionarAoCarrinho('Extraordinário', 'extraordinario.jpg', document.getElementById('qtd-extraordinario').value)">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        function adicionarAoCarrinho(nome, img, quantidade) {
+            let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+            carrinho.push({ nome, img, quantidade: parseInt(quantidade) });
+            localStorage.setItem('carrinho', JSON.stringify(carrinho));
+            window.location.href = 'carrinho.html';
+        }
+    </script>
+</body>
+</html>

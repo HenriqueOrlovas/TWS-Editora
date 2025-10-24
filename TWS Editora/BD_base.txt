@@ -1,0 +1,117 @@
+CREATE DATABASE tws_editora;
+USE tws_editora;
+
+CREATE TABLE clientes (
+    id_cli INT AUTO_INCREMENT PRIMARY KEY,
+    nome_cli VARCHAR(100),
+    telefone_cli VARCHAR(20),
+    email_cli VARCHAR(100)
+);
+
+INSERT INTO clientes (nome_cli, telefone_cli, email_cli) VALUES
+('América Silva', '11 912345678', 'america.silva09@gmail.com'),
+('Kai Mori', '11 987654321', 'kai.mori34@gmail.com'),
+('Conrad Fisher', '11 991234567', 'conrad.fisher@gmail.com'),
+('Damon Torrance', '11 996547890', 'damon.torrance34@gmail.com'),
+('Emory Scott', '11 998765432', 'emory.scott09@gmail.com');
+
+CREATE TABLE funcionarios (
+    id_func INT AUTO_INCREMENT PRIMARY KEY,
+    nome_func VARCHAR(100),
+    email_func VARCHAR(100),
+    cpf_func VARCHAR(20),
+    funcao_func VARCHAR(50)
+);
+
+INSERT INTO funcionarios (nome_func, email_func, cpf_func, funcao_func) VALUES
+('Beatriz Almeida', 'beatriz.almeida@tws.editora.com', '123.456.789-00', 'Gerente'),
+('Lucas Fernandes', 'lucas.fernandes@tws.editora.com', '987.654.321-00', 'Atendente'),
+('Luísa Pereira', 'luisa.pereira@tws.editora.com', '741.852.963-10', 'Estoquista');
+
+CREATE TABLE autores (
+    id_aut INT AUTO_INCREMENT PRIMARY KEY,
+    nome_aut VARCHAR(100),
+    nacionalidade_aut VARCHAR(50),
+    email_aut VARCHAR(100)
+);
+
+INSERT INTO autores (nome_aut, nacionalidade_aut, email_aut) VALUES
+('Machado de Assis', 'Brasileiro', 'machado@literatura.com'),
+('Paulo Coelho', 'Brasileiro', 'paulo.coelho@literatura.com'),
+('George Orwell', 'Britânico', 'orwell@literatura.com'),
+('Jane Austen', 'Britânica', 'jane.austen@literatura.com'),
+('J.K. Rowling', 'Britânica', 'jk.rowling@literatura.com');
+
+CREATE TABLE livros (
+    id_livro INT AUTO_INCREMENT PRIMARY KEY,
+    titulo_livro VARCHAR(100),
+    id_aut INT,
+    preco_livro DECIMAL(6,2),
+    FOREIGN KEY (id_aut) REFERENCES autores(id_aut)
+);
+
+INSERT INTO livros (titulo_livro, id_aut, preco_livro) VALUES
+('Dom Casmurro', 1, 29.90),
+('O Alquimista', 2, 39.90),
+('1984', 3, 45.00),
+('Orgulho e Preconceito', 4, 34.50),
+('Harry Potter e a Pedra Filosofal', 5, 59.90);
+
+CREATE TABLE servicos (
+    id_serv INT AUTO_INCREMENT PRIMARY KEY,
+    nome_serv VARCHAR(100),
+    valor_serv DECIMAL(10,2)
+);
+
+INSERT INTO servicos (nome_serv, valor_serv) VALUES
+('Avaliação de originais', 100.00),
+('Edição de texto', 500.00),
+('Revisão', 200.00),
+('Preparação e diagramação', 350.00),
+('Criação da capa e projeto gráfico', 250.00),
+('Impressão', 1000.00),
+('Publicação digital', 400.00),
+('Marketing e divulgação', 300.00);
+
+CREATE TABLE editoras_parceiras (
+    id_edit INT AUTO_INCREMENT PRIMARY KEY,
+    nome_edit VARCHAR(100),
+    cnpj_edit VARCHAR(20),
+    email_edit VARCHAR(100)
+);
+
+INSERT INTO editoras_parceiras (nome_edit, cnpj_edit, email_edit) VALUES
+('Companhia das Letras', '12.345.678/0001-90', 'contato@companhiadasletras.com'),
+('Editora Record', '98.765.432/0001-10', 'contato@record.com'),
+('HarperCollins Brasil', '11.223.344/0001-55', 'contato@harpercollins.com'),
+('Rocco', '55.666.777/0001-33', 'contato@rocco.com.br');
+
+CREATE TABLE publicacoes (
+    id_pub INT AUTO_INCREMENT PRIMARY KEY,
+    titulo_pub VARCHAR(100),
+    data_pub DATE,
+    id_aut INT,
+    id_edit INT,
+    FOREIGN KEY (id_aut) REFERENCES autores(id_aut),
+    FOREIGN KEY (id_edit) REFERENCES editoras_parceiras(id_edit)
+);
+
+INSERT INTO publicacoes (titulo_pub, data_pub, id_aut, id_edit) VALUES
+('Dom Casmurro', '1899-01-01', 1, 1),
+('O Alquimista', '1988-04-01', 2, 2),
+('1984', '1949-06-08', 3, 3),
+('Orgulho e Preconceito', '1813-01-28', 4, 4),
+('Harry Potter e a Pedra Filosofal', '1997-06-26', 5, 4);
+
+CREATE TABLE equipe_socias (
+    id_soc INT AUTO_INCREMENT PRIMARY KEY,
+    nome_soc VARCHAR(100),
+    email_soc VARCHAR(100),
+    funcao_soc VARCHAR(50)
+);
+
+INSERT INTO equipe_socias (nome_soc, email_soc, funcao_soc) VALUES
+('Samara Regina Domingos Rocha', 'sam.domingos@tws.editora.com', 'Sócia'),
+('Samara Vitória Leandro Nascimento', 'sam.nascimento@tws.editora.com', 'Sócia'),
+('Tainá Oliveira da Silva', 'tai.silva@tws.editora.com', 'Sócia'),
+('Wydlla Rayane Estevam Alves', 'wydlla.alves@tws.editora.com', 'Sócia');
